@@ -1,0 +1,82 @@
+<li><input type="radio" name="q7" value="1"> الإضراب عن الطعام</li>
+                <li><input type="radio" name="q7" value="0"> الدراسة فقط</li>
+                <li><input type="radio" name="q7" value="0"> الترفيه</li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>8. ما اسم الهيئة الفلسطينية المختصة بشؤون الأسرى؟</p>
+            <ul class="options">
+                <li><input type="radio" name="q8" value="0"> وزارة التعليم</li>
+                <li><input type="radio" name="q8" value="1"> هيئة شؤون الأسرى والمحررين</li>
+                <li><input type="radio" name="q8" value="0"> وزارة السياحة</li>
+                <li><input type="radio" name="q8" value="0"> وزارة النقل</li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>9. أي جهة قانونية دولية تُعنى بحماية حقوق الأسرى أثناء النزاعات؟</p>
+            <ul class="options">
+                <li><input type="radio" name="q9" value="0"> منظمة التجارة العالمية</li>
+                <li><input type="radio" name="q9" value="1"> اتفاقيات جنيف</li>
+                <li><input type="radio" name="q9" value="0"> اليونسكو</li>
+                <li><input type="radio" name="q9" value="0"> البنك الدولي</li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>10. متى يُحيي الفلسطينيون يوم الأسير؟</p>
+            <ul class="options">
+                <li><input type="radio" name="q10" value="0"> 1 يناير</li>
+                <li><input type="radio" name="q10" value="1"> 17 أبريل</li>
+                <li><input type="radio" name="q10" value="0"> 15 مايو</li>
+                <li><input type="radio" name="q10" value="0"> 10 ديسمبر</li>
+            </ul>
+        </div>
+
+        <div class="question">
+            <p>11. ما المقصود بالاعتقال الإداري؟</p>
+            <ul class="options">
+                <li><input type="radio" name="q11" value="0"> سجن بعد محاكمة علنية</li>
+                <li><input type="radio" name="q11" value="1"> احتجاز بدون تهمة أو محاكمة لفترة قابلة للتجديد</li>
+                <li><input type="radio" name="q11" value="0"> غرامة مالية</li>
+                <li><input type="radio" name="q11" value="0"> عقوبة دراسية</li>
+            </ul>
+        </div>
+
+        <button type="button" onclick="checkResult()">إرسال الإجابات وعرض النتيجة</button>
+    </form>
+
+    <div id="result"></div>
+    <div class="footer">الحرية للأسرى .. المجد للوطن</div>
+</div>
+
+<script>
+    function checkResult() {
+        let score = 0;
+        let totalQuestions = 11;
+        let form = document.getElementById('quizForm');
+        let formData = new FormData(form);
+
+        // حساب النتيجة
+        let answeredQuestions = 0;
+        for (let value of formData.values()) {
+            score += parseInt(value);
+            answeredQuestions++;
+        }
+
+        let resultDiv = document.getElementById('result');
+        resultDiv.style.display = 'block';
+        
+        if (answeredQuestions < totalQuestions) {
+            resultDiv.style.background = "#fff3cd";
+            resultDiv.style.borderColor = "#ffeeba";
+            resultDiv.style.color = "#856404";
+            resultDiv.innerHTML = "يرجى الإجابة على جميع الأسئلة (أجبت على " + answeredQuestions + " من " + totalQuestions + ")";
+            return;
+        }
+
+        resultDiv.innerHTML = "درجتك النهائية: " + score + " من " + totalQuestions;
+        
+        if(score >= 9) {
+            resultDiv.style.background = "#d4edda";
